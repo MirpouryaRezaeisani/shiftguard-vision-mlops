@@ -2,21 +2,35 @@ import io
 import os
 import json
 import time
+import urllib.request
 import numpy as np
 from PIL import Image
 import onnxruntime as ort
 
 IMAGENET_MEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32).reshape(1, 3, 1, 1)
 IMAGENET_STD = np.array([0.229, 0.224, 0.225], dtype=np.float32).reshape(1, 3, 1, 1)
+DEFAULT_RELEASE_URL = (
+    "https://github.com/MirpouryaRezaeisani/shiftguard-vision-mlops/"
+    "releases/download/v1.0.0/convnext_calibrated_int8.onnx"
+)
 
 def softmax(logits: np.ndarray) -> np.ndarray:
     e = np.exp(logits - np.max(logits, axis=1, keepdims=True))
     return e / np.sum(e, axis=1, keepdims=True)
 
 class ShiftGuardEngine:
-    def __init__(self, model_path: str = "checkpoints/convnext_calibrated_int8.onnx", meta_path: str = "checkpoints/production_metadata.json"):
+    def __init__(
+        self,
+        model_path: str = "checkpoints/convnext_calibrated_int8.onnx",
+        meta_path: str = "checkpoints/production_metadata.json",
+    ):
         with open(meta_path) as f:
             self.meta = json.load(f)
+
+        if not os.path.exists(model_path):
+            os.makedirs(os.path.dirname(model_path) or ".", exist_ok=True)
+            model_url = os.getenv("ONNX_MODEL_URL", DEFAULT_RELEASE_URL)
+            urllib.request.urlretrieve(model_url, model_path)
 
         self.classes = self.meta["classes"]
         self.img_size = int(self.meta["img_size"])
