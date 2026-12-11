@@ -1,0 +1,13 @@
+services:
+  shiftguard-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: shiftguard-vision-api
+    ports:
+      - "8000:8000"
+    environment:
+      - ORT_NUM_THREADS=2
+      - ONNX_MODEL_PATH=checkpoints/convnext_calibrated_int8.onnx
+      - PROD_META_PATH=checkpoints/production_metadata.json
+    restart: unless-stopped
