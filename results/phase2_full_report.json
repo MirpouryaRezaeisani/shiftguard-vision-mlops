@@ -1,0 +1,132 @@
+{
+  "mcnemar_tests": {
+    "ViT_CE_vs_ConvNeXt_CE_Clean": {
+      "a_only_correct": 69,
+      "b_only_correct": 177,
+      "discordant_pairs": 246,
+      "p_value": 0.0,
+      "significant_0_05": true
+    },
+    "ViT_CE_vs_ConvNeXt_CE_NoiseS3": {
+      "a_only_correct": 130,
+      "b_only_correct": 338,
+      "discordant_pairs": 468,
+      "p_value": 0.0,
+      "significant_0_05": true
+    },
+    "ViT_CE_vs_ConvNeXt_CE_NoiseS5": {
+      "a_only_correct": 192,
+      "b_only_correct": 880,
+      "discordant_pairs": 1072,
+      "p_value": 0.0,
+      "significant_0_05": true
+    },
+    "ConvNeXt_CE_vs_Reg_NoiseS3": {
+      "a_only_correct": 64,
+      "b_only_correct": 135,
+      "discordant_pairs": 199,
+      "p_value": 1e-06,
+      "significant_0_05": true
+    },
+    "ConvNeXt_CE_vs_Reg_NoiseS5": {
+      "a_only_correct": 168,
+      "b_only_correct": 200,
+      "discordant_pairs": 368,
+      "p_value": 0.10597,
+      "significant_0_05": false
+    }
+  },
+  "conformal_table": [
+    {
+      "Split": "test_clean",
+      "Uncal_ECE (%)": 10.013,
+      "Cal_ECE (%)": 5.122,
+      "Uncal_Coverage (%)": 98.59,
+      "Cal_Coverage (%)": 98.59,
+      "Uncal_SetSize": 1.0,
+      "Cal_SetSize": 1.0,
+      "Cal_Abstention (%)": 0.0
+    },
+    {
+      "Split": "test_noise_s3",
+      "Uncal_ECE (%)": 10.864,
+      "Cal_ECE (%)": 5.516,
+      "Uncal_Coverage (%)": 97.8,
+      "Cal_Coverage (%)": 97.8,
+      "Uncal_SetSize": 1.0,
+      "Cal_SetSize": 1.0,
+      "Cal_Abstention (%)": 0.0
+    },
+    {
+      "Split": "test_noise_s5",
+      "Uncal_ECE (%)": 10.667,
+      "Cal_ECE (%)": 5.59,
+      "Uncal_Coverage (%)": 95.22,
+      "Cal_Coverage (%)": 95.22,
+      "Uncal_SetSize": 1.0,
+      "Cal_SetSize": 1.0,
+      "Cal_Abstention (%)": 0.0
+    },
+    {
+      "Split": "test_blur_s3",
+      "Uncal_ECE (%)": 17.541,
+      "Cal_ECE (%)": 10.856,
+      "Uncal_Coverage (%)": 97.89,
+      "Cal_Coverage (%)": 97.89,
+      "Uncal_SetSize": 1.0,
+      "Cal_SetSize": 1.0,
+      "Cal_Abstention (%)": 0.0
+    },
+    {
+      "Split": "test_contrast_s3",
+      "Uncal_ECE (%)": 24.393,
+      "Cal_ECE (%)": 16.84,
+      "Uncal_Coverage (%)": 96.92,
+      "Cal_Coverage (%)": 96.92,
+      "Uncal_SetSize": 1.0,
+      "Cal_SetSize": 1.0,
+      "Cal_Abstention (%)": 0.0
+    }
+  ],
+  "serving_benchmark": {
+    "ONNX_FP32": {
+      "model_size_mb": 106.24,
+      "p50_latency_ms": 110.42,
+      "p95_latency_ms": 353.84,
+      "p99_latency_ms": 357.08,
+      "throughput_img_per_sec": 5.8,
+      "clean_acc_pct": 98.8,
+      "noise_s3_acc_pct": 97.8
+    },
+    "ONNX_INT8": {
+      "model_size_mb": 32.27,
+      "p50_latency_ms": 103.64,
+      "p95_latency_ms": 215.94,
+      "p99_latency_ms": 224.2,
+      "throughput_img_per_sec": 8.6,
+      "clean_acc_pct": 98.9,
+      "noise_s3_acc_pct": 97.4
+    }
+  },
+  "production_metadata": {
+    "model_architecture": "convnext_tiny_reg",
+    "classes": [
+      "airplane",
+      "automobile",
+      "bird",
+      "cat",
+      "deer",
+      "dog",
+      "frog",
+      "horse",
+      "ship",
+      "truck"
+    ],
+    "img_size": 224,
+    "temperature": 0.8609,
+    "conformal_alpha": 0.1,
+    "target_coverage_pct": 90.0,
+    "conformal_q_hat": 0.075492,
+    "abstention_set_size_threshold": 3
+  }
+}

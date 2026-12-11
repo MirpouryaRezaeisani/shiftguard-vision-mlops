@@ -1,0 +1,6 @@
+Split,Uncal_ECE (%),Cal_ECE (%),Uncal_Coverage (%),Cal_Coverage (%),Uncal_SetSize,Cal_SetSize,Cal_Abstention (%)
+test_clean,10.013,5.122,98.59,98.59,1.0,1.0,0.0
+test_noise_s3,10.864,5.516,97.8,97.8,1.0,1.0,0.0
+test_noise_s5,10.667,5.59,95.22,95.22,1.0,1.0,0.0
+test_blur_s3,17.541,10.856,97.89,97.89,1.0,1.0,0.0
+test_contrast_s3,24.393,16.84,96.92,96.92,1.0,1.0,0.0

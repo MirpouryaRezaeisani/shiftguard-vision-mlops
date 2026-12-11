@@ -1,0 +1,21 @@
+{
+  "model_architecture": "convnext_tiny_reg",
+  "classes": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "img_size": 224,
+  "temperature": 0.8609,
+  "conformal_alpha": 0.1,
+  "target_coverage_pct": 90.0,
+  "conformal_q_hat": 0.075492,
+  "abstention_set_size_threshold": 3
+}

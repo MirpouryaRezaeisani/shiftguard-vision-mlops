@@ -1,0 +1,23 @@
+seed: 42
+data:
+  img_size: 224
+  val_size: 5000
+  batch_size: 128
+  num_workers: 2
+  num_classes: 10
+
+training:
+  epochs: 4
+  lr: 3.0e-4
+  weight_decay: 0.05
+  label_smoothing: 0.1
+  mixup_alpha: 0.2
+
+conformal:
+  alpha: 0.10
+  abstention_set_size_threshold: 3
+
+serving:
+  onnx_fp32_path: "checkpoints/convnext_calibrated_fp32.onnx"
+  onnx_int8_path: "checkpoints/convnext_calibrated_int8.onnx"
+  bench_iterations: 200

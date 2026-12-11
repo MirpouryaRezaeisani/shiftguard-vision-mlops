@@ -1,0 +1,98 @@
+{
+  "vit_tiny_ce": {
+    "arch": "vit_tiny",
+    "regularized": false,
+    "params_m": 5.53,
+    "train_time_min": 7.26,
+    "splits": {
+      "cal": {
+        "accuracy_pct": 97.36,
+        "ece_pct": 1.118
+      },
+      "test_clean": {
+        "accuracy_pct": 97.33,
+        "ece_pct": 1.087
+      },
+      "test_noise_s3": {
+        "accuracy_pct": 95.01,
+        "ece_pct": 2.208
+      },
+      "test_noise_s5": {
+        "accuracy_pct": 88.02,
+        "ece_pct": 5.953
+      },
+      "test_blur_s3": {
+        "accuracy_pct": 97.23,
+        "ece_pct": 1.21
+      },
+      "test_contrast_s3": {
+        "accuracy_pct": 94.97,
+        "ece_pct": 2.566
+      }
+    }
+  },
+  "convnext_tiny_ce": {
+    "arch": "convnext_tiny",
+    "regularized": false,
+    "params_m": 27.83,
+    "train_time_min": 13.11,
+    "splits": {
+      "cal": {
+        "accuracy_pct": 98.84,
+        "ece_pct": 0.527
+      },
+      "test_clean": {
+        "accuracy_pct": 98.41,
+        "ece_pct": 0.885
+      },
+      "test_noise_s3": {
+        "accuracy_pct": 97.09,
+        "ece_pct": 1.602
+      },
+      "test_noise_s5": {
+        "accuracy_pct": 94.9,
+        "ece_pct": 2.827
+      },
+      "test_blur_s3": {
+        "accuracy_pct": 98.25,
+        "ece_pct": 0.968
+      },
+      "test_contrast_s3": {
+        "accuracy_pct": 97.37,
+        "ece_pct": 1.532
+      }
+    }
+  },
+  "convnext_tiny_reg": {
+    "arch": "convnext_tiny",
+    "regularized": true,
+    "params_m": 27.83,
+    "train_time_min": 13.11,
+    "splits": {
+      "cal": {
+        "accuracy_pct": 99.16,
+        "ece_pct": 10.435
+      },
+      "test_clean": {
+        "accuracy_pct": 98.59,
+        "ece_pct": 10.013
+      },
+      "test_noise_s3": {
+        "accuracy_pct": 97.8,
+        "ece_pct": 10.864
+      },
+      "test_noise_s5": {
+        "accuracy_pct": 95.22,
+        "ece_pct": 10.667
+      },
+      "test_blur_s3": {
+        "accuracy_pct": 97.89,
+        "ece_pct": 17.541
+      },
+      "test_contrast_s3": {
+        "accuracy_pct": 96.92,
+        "ece_pct": 24.393
+      }
+    }
+  }
+}

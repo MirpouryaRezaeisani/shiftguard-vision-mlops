@@ -1,0 +1,16 @@
+Variant,Split,Accuracy (%),95% Bootstrap CI,ci_low,ci_high,ECE (%)
+vit_tiny_ce,test_clean,97.33,"[97.02, 97.64]",97.02,97.64,1.087
+vit_tiny_ce,test_noise_s3,95.01,"[94.59, 95.44]",94.59,95.44,2.208
+vit_tiny_ce,test_noise_s5,88.02,"[87.37, 88.66]",87.37,88.66,5.953
+vit_tiny_ce,test_blur_s3,97.23,"[96.91, 97.55]",96.91,97.55,1.21
+vit_tiny_ce,test_contrast_s3,94.97,"[94.53, 95.4]",94.53,95.4,2.566
+convnext_tiny_ce,test_clean,98.41,"[98.16, 98.65]",98.16,98.65,0.885
+convnext_tiny_ce,test_noise_s3,97.09,"[96.76, 97.42]",96.76,97.42,1.602
+convnext_tiny_ce,test_noise_s5,94.9,"[94.45, 95.33]",94.45,95.33,2.827
+convnext_tiny_ce,test_blur_s3,98.25,"[97.99, 98.51]",97.99,98.51,0.968
+convnext_tiny_ce,test_contrast_s3,97.37,"[97.06, 97.68]",97.06,97.68,1.532
+convnext_tiny_reg,test_clean,98.59,"[98.36, 98.82]",98.36,98.82,10.013
+convnext_tiny_reg,test_noise_s3,97.8,"[97.51, 98.09]",97.51,98.09,10.864
+convnext_tiny_reg,test_noise_s5,95.22,"[94.8, 95.64]",94.8,95.64,10.667
+convnext_tiny_reg,test_blur_s3,97.89,"[97.6, 98.17]",97.6,98.17,17.541
+convnext_tiny_reg,test_contrast_s3,96.92,"[96.58, 97.26]",96.58,97.26,24.393
