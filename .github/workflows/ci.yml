@@ -18,7 +18,7 @@ jobs:
       - name: Install production & test dependencies
         run: |
           pip install -r requirements-prod.txt
-          pip install pytest httpx scipy
+          pip install pytest httpx scipy onnx
       - name: Run unit & FastAPI integration tests
         run: |
           PYTHONPATH=. pytest -v
